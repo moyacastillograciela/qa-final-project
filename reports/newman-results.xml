@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="QA_Automation_API_Tests" tests="15" time="11.263">
+  <testsuite name="TestYard_API / TY-01-ConsultarUsuarios" id="5a9f8a93-90a3-4b77-9be4-c9be52857b2d" timestamp="2026-12-08T19:59:16.504Z" tests="3" failures="0" errors="0" time="1.508">
+    <testcase name="Status code is 200" time="1.508" classname="TestYardApiTy01ConsultarUsuarios"/>
+    <testcase name="Response contains users" time="1.508" classname="TestYardApiTy01ConsultarUsuarios"/>
+  </testsuite>
+  <testsuite name="TestYard_API / TY-02-CrearUsuarioValido" id="f8daf4b9-a017-4edd-b049-7733ae583e6d" timestamp="2026-12-08T19:59:16.504Z" tests="2" failures="0" errors="0" time="0.614">
+    <testcase name="Status code is 201" time="0.614" classname="TestYardApiTy02CrearUsuarioValido"/>
+  </testsuite>
+  <testsuite name="TestYard_API / TY-03-ConsultarUsuarioCreado" id="11c092a5-4c42-4128-a727-72beb26a3172" timestamp="2026-12-08T19:59:16.504Z" tests="2" failures="0" errors="0" time="0.225">
+    <testcase name="Status code is 200" time="0.225" classname="TestYardApiTy03ConsultarUsuarioCreado"/>
+  </testsuite>
+  <testsuite name="TestYard_API / TY-04-ActualizarUsuario" id="3ea18533-a6fb-4c3d-8947-a2d3847bb0b8" timestamp="2026-12-08T19:59:16.504Z" tests="2" failures="0" errors="0" time="0.450">
+    <testcase name="Status code is 200" time="0.450" classname="TestYardApiTy04ActualizarUsuario"/>
+  </testsuite>
+  <testsuite name="TestYard_API / TY-05-EliminarUsuario" id="2170df2b-0df0-4e7d-8b98-af70e5e9a87f" timestamp="2026-12-08T19:59:16.504Z" tests="2" failures="0" errors="0" time="0.258">
+    <testcase name="Status code is 204" time="0.258" classname="TestYardApiTy05EliminarUsuario"/>
+  </testsuite>
+  <testsuite name="TestYard_API / TY-06-ConsultarUsuarioInexistente" id="0e81f6dc-412a-4016-ad53-e8873384ac52" timestamp="2026-12-08T19:59:16.504Z" tests="2" failures="0" errors="0" time="0.393">
+    <testcase name="Status code is 404" time="0.393" classname="TestYardApiTy06ConsultarUsuarioInexistente"/>
+  </testsuite>
+  <testsuite name="TestYard_API / TY-07-EnviarInfoIncompleta" id="bb2c7c08-a55f-4548-95d5-93921c8b4dda" timestamp="2026-12-08T19:59:16.504Z" tests="2" failures="0" errors="0" time="0.336">
+    <testcase name="Status code is 400" time="0.336" classname="TestYardApiTy07EnviarInfoIncompleta"/>
+  </testsuite>
+  <testsuite name="TestYard_API / TY-08-consultarPerfilSinAutenticacion" id="99cf962e-e885-4fd8-899c-8d97b8c2b361" timestamp="2026-12-08T19:59:16.504Z" tests="2" failures="0" errors="0" time="0.477">
+    <testcase name="Status code is 401" time="0.477" classname="TestYardApiTy08ConsultarPerfilSinAutenticacion"/>
+  </testsuite>
+  <testsuite name="Toolshop_API / TS-01-ObtenerProductos" id="dafaf103-42a2-4899-b698-ca2c33b71c6a" timestamp="2026-12-08T19:59:16.504Z" tests="3" failures="0" errors="0" time="0.868">
+    <testcase name="Status code is 200" time="0.868" classname="ToolshopApiTs01ObtenerProductos"/>
+    <testcase name="La respuesta contiene productos" time="0.868" classname="ToolshopApiTs01ObtenerProductos"/>
+  </testsuite>
+  <testsuite name="Toolshop_API / TS-02-ConsultarDetalleProducto" id="e6d938b2-a8c1-4441-a687-34de1a129612" timestamp="2026-12-08T19:59:16.504Z" tests="2" failures="0" errors="0" time="0.708">
+    <testcase name="Status code is 200" time="0.708" classname="ToolshopApiTs02ConsultarDetalleProducto"/>
+  </testsuite>
+  <testsuite name="Toolshop_API / TS-03-ConsultarCategorias" id="581d2904-b805-4341-8dc7-87ff0c68f5c7" timestamp="2026-12-08T19:59:16.504Z" tests="2" failures="0" errors="0" time="0.839">
+    <testcase name="Status code is 200" time="0.839" classname="ToolshopApiTs03ConsultarCategorias"/>
+  </testsuite>
+  <testsuite name="Toolshop_API / TS-04-ConsultarMarcas" id="7a632e5c-a053-4e64-80ad-9b9c8da21161" timestamp="2026-12-08T19:59:16.504Z" tests="2" failures="0" errors="0" time="1.490">
+    <testcase name="Status code is 200" time="1.490" classname="ToolshopApiTs04ConsultarMarcas"/>
+  </testsuite>
+  <testsuite name="Toolshop_API / TS-05-BuscarProducto" id="273163be-b82e-45dd-a430-4cb1619714b1" timestamp="2026-12-08T19:59:16.504Z" tests="2" failures="0" errors="0" time="1.035">
+    <testcase name="Status code is 200" time="1.035" classname="ToolshopApiTs05BuscarProducto"/>
+  </testsuite>
+  <testsuite name="Toolshop_API / TS-06-LoginValido" id="ccf050e8-2f7b-4944-be69-e6d035d111e0" timestamp="2026-12-08T19:59:16.504Z" tests="2" failures="0" errors="0" time="1.093">
+    <testcase name="Status code is 200" time="1.093" classname="ToolshopApiTs06LoginValido"/>
+  </testsuite>
+  <testsuite name="Toolshop_API / TS-07-LoginInvalido" id="01f3b61c-9a22-472a-9f91-3cd7b954db3d" timestamp="2026-12-08T19:59:16.504Z" tests="2" failures="0" errors="0" time="0.969">
+    <testcase name="Status code is 401" time="0.969" classname="ToolshopApiTs07LoginInvalido"/>
+  </testsuite>
+</testsuites>
