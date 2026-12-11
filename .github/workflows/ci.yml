@@ -1,0 +1,97 @@
+name: QA Final Project - CI Pipeline
+
+# Ejecutar automáticamente cuando se haga push o pull request
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  qa-automation:
+    name: Automated QA Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Descargar el código del repositorio
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Instalar Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # 3. Instalar dependencias
+      - name: Install dependencies
+        run: npm ci
+
+      # 4. Instalar navegadores de Playwright
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      # Crear carpeta para reportes
+      - name: Create reports directory
+        run: mkdir -p reports
+
+      # 5. Ejecutar pruebas API con Newman
+      - name: Run Newman API Tests
+        id: newman
+        continue-on-error: true
+        run: |
+          npx newman run postman/collections/api-tests.postman_collection.json \
+            -e postman/environments/testing.postman_environment.json \
+            --reporters cli,junit,json \
+            --reporter-junit-export reports/newman-results.xml \
+            --reporter-json-export reports/newman-results.json
+
+      # 6. Ejecutar pruebas API con Playwright
+      - name: Run Playwright API Tests
+        id: playwright-api
+        continue-on-error: true
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/api
+          PLAYWRIGHT_HTML_OPEN: never
+        run: |
+          npx playwright test tests/api \
+            --reporter=html
+
+      # 7. Ejecutar pruebas UI con Playwright
+      - name: Run Playwright UI Tests
+        id: playwright-ui
+        continue-on-error: true
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/ui
+          PLAYWRIGHT_HTML_OPEN: never
+        run: |
+          npx playwright test tests/iu \
+            --reporter=html
+
+      # 8. Publicar reportes como artefactos
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: QA-Test-Reports
+          path: |
+            reports/
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 30
+
+      # 9. Verificar el resultado general del pipeline
+      - name: Check pipeline results
+        if: always()
+        run: |
+          if [[ "${{ steps.newman.outcome }}" != "success" ]] || \
+             [[ "${{ steps.playwright-api.outcome }}" != "success" ]] || \
+             [[ "${{ steps.playwright-ui.outcome }}" != "success" ]]; then
+            echo "One or more automated test suites failed."
+            exit 1
+          fi
+
+          echo "All automated test suites passed successfully!"
